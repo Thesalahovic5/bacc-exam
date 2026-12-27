@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>امتحان بكالوريا — مستر محمد صلاح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12233b;--muted:#5b6b82;--line:#e3e8f0;--bg:#f4f6fb;--brand:#0f766e;--brand2:#0b5d57;--accent:#f59e0b;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Cairo",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:0 0 28px;-webkit-text-size-adjust:100%}
+.wrap{max-width:660px;margin:0 auto;padding:0 14px}
+header.brand{background:linear-gradient(135deg,#0f766e 0%,#115e59 60%,#134e4a 100%);color:#fff;padding:12px 0 14px;margin-bottom:14px;border-radius:0 0 18px 18px;box-shadow:0 4px 18px rgba(15,118,110,.18)}
+header.brand .wrap{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:cover;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.bname{font-weight:800;font-size:17px;line-height:1.2}
+.bphone{font-size:13px;opacity:.92;direction:ltr;text-align:right}
+h1{font-size:22px;margin:0 0 6px;line-height:1.4}
+.meta{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 15px;box-shadow:0 2px 10px rgba(18,35,59,.05)}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:17px;font-family:inherit;background:#fbfcfe;color:var(--ink)}
+input:focus{outline:none;border-color:var(--brand);background:#fff}
+button{font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;padding:14px 18px;background:var(--brand);color:#fff;width:100%;cursor:pointer}
+button:active{transform:scale(.995)}
+button:disabled{opacity:.5}
+button.ghost{background:#eef2f7;color:var(--ink)}
+.err{color:var(--bad);font-size:14px;font-weight:700;margin:10px 0 0;min-height:20px}
+.rules{background:#f0f7f6;border:1px solid #d3e7e4;border-radius:12px;padding:10px 12px;margin:14px 0 4px;font-size:14px;color:#134e4a}
+.rules b{color:#0b5d57}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+#tsec{display:inline-block;min-width:34px;text-align:center;font-weight:800;color:var(--brand);font-size:16px}
+.bar{height:9px;background:#e6ebf3;border-radius:99px;overflow:hidden;margin:0 0 14px}
+.bar>div{height:100%;width:100%;background:var(--brand);border-radius:99px;transition:width .12s linear}
+.bar.p>div{background:#c9d6e4}
+.unit{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:#eaf5f3;border-radius:99px;padding:2px 10px;margin:0 0 10px}
+.qtext{font-size:18px;line-height:1.65;margin:0 0 14px;direction:ltr;text-align:left;font-weight:600}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;direction:ltr;width:100%;background:#fbfcfe;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 13px;margin:0 0 9px;font-weight:600;font-size:16px}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;background:#eef2f7;color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;text-transform:uppercase}
+.opt.sel{border-color:var(--brand);background:#eaf5f3}
+.opt.sel .k{background:var(--brand);color:#fff}
+#opts.locked .opt{opacity:.45;pointer-events:none}
+#flash[hidden]{display:none !important}
+#flash{position:fixed;inset:0;background:rgba(185,28,28,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;z-index:9}
+#next{margin-top:6px}
+.score{font-size:52px;font-weight:800;text-align:center;color:var(--brand);line-height:1.1;margin:6px 0 0;direction:ltr}
+.score small{font-size:20px;color:var(--muted);font-weight:700}
+.verdict{text-align:center;font-weight:800;font-size:18px;margin:2px 0 10px}
+.sent{text-align:center;color:var(--muted);font-size:14px;margin:0 0 12px}
+h2{font-size:18px;margin:18px 0 8px}
+.wq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:0 0 10px}
+.wq .qq{font-size:15px;font-weight:700;direction:ltr;text-align:left;margin:0 0 6px}
+.wq .ln{font-size:14px;margin:2px 0}
+.wq .no{color:var(--bad);font-weight:700}
+.wq .yes{color:var(--ok);font-weight:700}
+.wa{background:#25d366;margin:14px 0 8px}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="brand"><div class="wrap">
+  <img class="logo" src="https://mr-mohamed-exams.surge.sh/assets/mohamed-salah-logo.webp" alt="مستر محمد صلاح">
+  <div><div class="bname">مستر محمد صلاح</div><div class="bphone">01555537241</div></div>
+</div></header>
+
+<main class="wrap">
+  <section id="start">
+    <h1>امتحان إلكتروني — بكالوريا</h1>
+    <p class="meta">يونت 1 – 4 من المنهج + قصة The Lost World</p>
+    <div class="card">
+      <div class="rules">
+        <b>50 سؤال</b> اختيار من متعدد · <b>30 ثانية</b> لكل سؤال<br>
+        لما وقت السؤال يخلص، الامتحان بينقل للسؤال اللي بعده والسؤال بيتقفل ومش هترجع له تاني.
+      </div>
+      <label for="name">الاسم بالكامل (ثلاثة أسماء)</label>
+      <input id="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد علي">
+      <label for="phone">رقم الموبايل</label>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <p class="err" id="err"></p>
+      <button id="begin">ابدأ الامتحان</button>
+    </div>
+  </section>
+
+  <section id="exam" hidden>
+    <div class="topbar"><span id="qnum"></span><span>الوقت <span id="tsec">30</span></span></div>
+    <div class="bar" id="bar"><div id="tbar"></div></div>
+    <div class="card">
+      <span class="unit" id="unit"></span>
+      <p class="qtext" id="qtext"></p>
+      <div id="opts"></div>
+    </div>
+    <button id="next" disabled>التالي</button>
+    <p class="note">مش هينفع ترجع لسؤال فات.</p>
+  </section>
+
+  <section id="done" hidden></section>
+</main>
+<div id="flash" hidden>انتهى وقت السؤال</div>
+
+<script>
+const QS = [{"q":"Mariam spends hours scrolling, and now she feels that her own life is not good enough. This shows how social media can be ______.","o":["disempowering","sedentary","empowering","measurable"],"a":0,"u":"Unit 1"},{"q":"For years researchers ______ the effect of blue light on sleep; now they say it is far stronger than they thought.","o":["accumulated","underestimated","inscribed","replicated"],"a":1,"u":"Unit 1"},{"q":"______ by the noise of the city, she spent the weekend in the countryside.","o":["Exhaust","To exhaust","Exhausted","Exhausting"],"a":2,"u":"Unit 1"},{"q":"The students ______ projects were chosen for the exhibition received a certificate.","o":["whose","whom","who","which"],"a":0,"u":"Unit 1"},{"q":"If I ______ about the deadline earlier, I would have finished the report on time.","o":["know","would know","knew","had known"],"a":3,"u":"Unit 1"},{"q":"Some companies use a ______ , such as a friendly reminder, to encourage people to save energy without forcing them.","o":["boundary","barrier","rehearsal","nudge"],"a":3,"u":"Unit 1"},{"q":"A ______ lifestyle, with very little movement, is one of the main causes of poor health.","o":["mindful","sedentary","measurable","fulfilling"],"a":1,"u":"Unit 1"},{"q":"If you ______ more carefully, you would notice how the advert tries to make you feel inadequate.","o":["will read","read","had read","reads"],"a":1,"u":"Unit 1"},{"q":"Her ______ fell sharply after months of comparing herself with edited photos.","o":["screen time","evidence","bias","self-esteem"],"a":3,"u":"Unit 1"},{"q":"Friendship and sleep build emotional ______ .","o":["bias","trend","resilience","pressure"],"a":2,"u":"Unit 1"},{"q":"She has a growth ______ : she treats a mistake as information.","o":["self-image","bias","claim","mindset"],"a":3,"u":"Unit 1"},{"q":"She suggested ______ a short break after every forty minutes of study.","o":["take","taking","took","to take"],"a":1,"u":"Unit 2"},{"q":"He stopped ______ his phone late at night when his marks began to fall.","o":["use","used","using","to use"],"a":2,"u":"Unit 2"},{"q":"By the time we arrived at the stadium, the match ______.","o":["was starting","starts","has started","had already started"],"a":3,"u":"Unit 2"},{"q":"While we ______ for the bus, it began to rain.","o":["were waiting","have waited","wait","waited"],"a":0,"u":"Unit 2"},{"q":"After months of training, she felt a real sense of ______ when she crossed the finishing line.","o":["engagement","flexibility","achievement","devotion"],"a":2,"u":"Unit 2"},{"q":"He kept ______ the same video again and again.","o":["watching","watched","to watch","watch"],"a":0,"u":"Unit 2"},{"q":"The dancers had one final ______ before the opening night.","o":["boundary","engagement","rehearsal","arena"],"a":2,"u":"Unit 2"},{"q":"The word ______ means real and genuine, not copied.","o":["flexible","cognitive","authentic","addictive"],"a":2,"u":"Unit 2"},{"q":"It is no use ______ about the rules after the match.","o":["complained","to complain","complain","complaining"],"a":3,"u":"Unit 2"},{"q":"They decided ______ a board game instead of a film.","o":["playing","to play","play","played"],"a":1,"u":"Unit 2"},{"q":"She is good at ______ her time between study and play.","o":["divided","to divide","dividing","divide"],"a":2,"u":"Unit 2"},{"q":"The statue stands ______ the entrance of the hall, ______ the left.","o":["on / at","at / on","in / on","at / in"],"a":1,"u":"Unit 3"},{"q":"______ the heavy rain, the students walked to the Roman amphitheatre.","o":["However of","In spite","Despite","Although"],"a":2,"u":"Unit 3"},{"q":"______ he had visited the museum twice, he still found something new.","o":["Although","Because of","However","Despite"],"a":0,"u":"Unit 3"},{"q":"The team began an ______ of the site last spring.","o":["legacy","excavation","inscription","ancestor"],"a":1,"u":"Unit 3"},{"q":"She spent four years learning to ______ the signs.","o":["inherit","decipher","preserve","excavate"],"a":1,"u":"Unit 3"},{"q":"The ______ showed us the oldest object in the collection.","o":["descendant","tourist","craftsman","curator"],"a":3,"u":"Unit 3"},{"q":"The report arranges the objects in ______ order.","o":["accessible","chronological","fragile","massive"],"a":1,"u":"Unit 3"},{"q":"The temple was built in the ______ of a famous queen.","o":["ruin","relic","decade","reign"],"a":3,"u":"Unit 3"},{"q":"The roof was ______ by a team of local workers.","o":["deciphered","excavated","inherited","restored"],"a":3,"u":"Unit 3"},{"q":"They have worked there ______ 2019.","o":["for","during","in","since"],"a":3,"u":"Unit 3"},{"q":"______ hard they tried, the door would not open.","o":["Although","Despite","Whatever","However"],"a":3,"u":"Unit 3"},{"q":"Rarely ______ so much food thrown away in a single week.","o":["have we seen","we saw","did we saw","we have seen"],"a":0,"u":"Unit 4"},{"q":"Not only ______ money, but she also saved time by planning her meals.","o":["saved she","she saved","did she save","she did save"],"a":2,"u":"Unit 4"},{"q":"Never before ______ such cheap clothes in this shop.","o":["did I bought","I have bought","have I bought","I bought"],"a":2,"u":"Unit 4"},{"q":"Only after reading the label ______ how much sugar the drink contained.","o":["realised she","she realised","did she realise","she did realise"],"a":2,"u":"Unit 4"},{"q":"Food that is kept in good conditions is in safe ______.","o":["confusion","generosity","recommendation","storage"],"a":3,"u":"Unit 4"},{"q":"The shop cut prices ______ , by almost half.","o":["storagely","significantly","generously","confusedly"],"a":1,"u":"Unit 4"},{"q":"Food that has not been eaten after a meal is called ______.","o":["recommendation","confusion","leftover","storage"],"a":2,"u":"Unit 4"},{"q":"At the beginning of the novel, Edward Malone works as","o":["a doctor in a London hospital","a zoology professor","a river guide in South America","a young reporter on the Daily Gazette"],"a":3,"u":"The Lost World"},{"q":"What kind of man does Gladys say she admires?","o":["A man who has faced danger and proved that he can act.","A rich man with a safe life in London.","A professor with a famous name.","A man who writes books about travel."],"a":0,"u":"The Lost World"},{"q":"How does Challenger react when he discovers that Malone is a journalist?","o":["He calmly answers every question.","He offers him a job on the expedition.","He calls the police.","He becomes furious and they struggle in the hallway."],"a":3,"u":"The Lost World"},{"q":"Where does Challenger first defend his claims about prehistoric creatures, before a laughing audience?","o":["At the Daily Gazette office","In his own house","In the lecture hall of the Zoological Institute","On the deck of the Esmeralda"],"a":2,"u":"The Lost World"},{"q":"What is the Esmeralda?","o":["A canoe used on the tributary","A steam launch that carries the explorers up the Amazon","A ship that takes them back to London","A balloon made from a membrane"],"a":1,"u":"The Lost World"},{"q":"Why does Challenger make everyone promise not to publish the exact route?","o":["Because careless visitors could destroy a place that science has barely discovered.","Because he wants to sell the story to another newspaper.","Because the government ordered him to keep it secret.","Because he is not sure where the plateau is."],"a":0,"u":"The Lost World"},{"q":"Why does Malone call the lake “Lake Gladys”?","o":["It was the name of Challenger's daughter.","He thought of Gladys and the reason he first wanted adventure.","It was already named on the map.","Lord John chose the name."],"a":1,"u":"The Lost World"},{"q":"Who is waiting at the camp below the cliff while Malone and Lord John are captured?","o":["Austin","Gomez","Zambo","Summerlee"],"a":2,"u":"The Lost World"},{"q":"Who fights the ape-men in the battle for the plateau?","o":["The British soldiers","The Accala","The ape-men fight alone","The river men"],"a":1,"u":"The Lost World"},{"q":"At the end of the novel, what finally convinces the scientists at the Zoological Institute?","o":["A living pterodactyl that Challenger brings in a wooden case","A damaged photograph","Summerlee's written report","The bones they brought back"],"a":0,"u":"The Lost World"}];
+const SEC = 30, KEY = 'bacc-u1-4-exam-v1';
+const $ = s => document.querySelector(s);
+let st = null, tick = null, moving = false;
+
+const startEl = $('#start'), examEl = $('#exam'), doneEl = $('#done');
+function show(el){ [startEl, examEl, doneEl].forEach(s => s.hidden = (s !== el)); window.scrollTo(0,0); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+function clearSaved(){ try { localStorage.removeItem(KEY); } catch(e){} }
+function readSaved(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } }
+
+$('#begin').onclick = () => {
+  const name = $('#name').value.trim().replace(/\s+/g,' ');
+  const phone = $('#phone').value.replace(/[^0-9]/g,'');
+  if (name.split(' ').length < 2 || name.length < 6) { $('#err').textContent = 'اكتب اسمك بالكامل (ثلاثة أسماء).'; return; }
+  if (phone.length < 10) { $('#err').textContent = 'اكتب رقم موبايل صحيح.'; return; }
+  $('#err').textContent = '';
+  st = { name, phone, i: 0, answers: new Array(QS.length).fill(null), deadline: 0, startedAt: Date.now() };
+  show(examEl);
+  startQ();
+};
+
+function startQ(){
+  st.deadline = Date.now() + SEC * 1000;
+  moving = false;
+  save(); render();
+  clearInterval(tick);
+  tick = setInterval(tickFn, 100);
+  tickFn();
+}
+
+function tickFn(){
+  if (!st) return;
+  const left = st.deadline - Date.now();
+  const pct = Math.max(0, Math.min(1, left / (SEC * 1000)));
+  const bar = $('#tbar');
+  bar.style.width = (pct * 100) + '%';
+  bar.style.background = pct > 0.5 ? '#0f766e' : (pct > 0.25 ? '#f59e0b' : '#b91c1c');
+  $('#tsec').textContent = Math.ceil(Math.max(0, left) / 1000);
+  if (left <= 0 && !moving) { clearInterval(tick); timeout(); }
+}
+
+function timeout(){
+  if (moving) return;
+  moving = true;
+  $('#opts').classList.add('locked');
+  $('#next').disabled = true;
+  $('#flash').hidden = false;
+  setTimeout(() => {
+    $('#flash').hidden = true;
+    $('#opts').classList.remove('locked');
+    advance();
+  }, 1100);
+}
+
+function advance(){
+  st.i++;
+  if (st.i >= QS.length) { finish(); return; }
+  startQ();
+}
+
+function render(){
+  const q = QS[st.i];
+  $('#qnum').textContent = 'سؤال ' + (st.i + 1) + ' من ' + QS.length;
+  $('#unit').textContent = q.u;
+  $('#qtext').textContent = q.q;
+  const box = $('#opts');
+  box.innerHTML = '';
+  q.o.forEach((text, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (st.answers[st.i] === idx ? ' sel' : '');
+    b.innerHTML = '<span class="k">' + 'abcd'[idx] + '</span><span class="t"></span>';
+    b.lastChild.textContent = text;
+    b.onclick = () => {
+      if (moving) return;
+      st.answers[st.i] = idx; save();
+      Array.from(box.children).forEach((o, j) => o.classList.toggle('sel', j === idx));
+      $('#next').disabled = false;
+    };
+    box.appendChild(b);
+  });
+  $('#next').disabled = (st.answers[st.i] === null);
+  $('#next').textContent = (st.i === QS.length - 1) ? 'سلّم الامتحان' : 'التالي';
+}
+
+$('#next').onclick = () => {
+  if (!st || moving) return;
+  if (st.answers[st.i] === null) return;
+  clearInterval(tick);
+  advance();
+};
+
+function finish(){
+  clearInterval(tick);
+  let score = 0; const wrong = [];
+  QS.forEach((q, i) => { if (st.answers[i] === q.a) score++; else wrong.push(i); });
+  st.score = score; st.finishedAt = Date.now(); st.done = true;
+  const minutes = Math.max(1, Math.round((st.finishedAt - st.startedAt) / 60000));
+  const pct = Math.round(score / QS.length * 100);
+  const verdict = pct >= 85 ? 'ممتاز!' : pct >= 70 ? 'جيد جدًا' : pct >= 50 ? 'كمان شوية' : 'محتاج مراجعة';
+  const code = 'B' + Date.now().toString(36).toUpperCase().slice(-5);
+  const msg = 'نتيجة امتحان البكالوريا (يونت 1-4 + القصة)\n' +
+    'الاسم: ' + st.name + '\n' +
+    'الموبايل: ' + st.phone + '\n' +
+    'الدرجة: ' + score + ' / ' + QS.length + '  (' + pct + '%)\n' +
+    'الوقت: ' + minutes + ' دقيقة\n' +
+    'كود المحاولة: ' + code;
+
+  let html = '<div class="card">' +
+    '<h1 style="text-align:center;margin-bottom:2px">نتيجتك</h1>' +
+    '<p class="meta" style="text-align:center;margin-bottom:6px">' + esc(st.name) + ' — بكالوريا · يونت 1-4 + القصة</p>' +
+    '<div class="score">' + score + ' <small>/ ' + QS.length + '</small></div>' +
+    '<div class="verdict">' + verdict + ' &nbsp;(' + pct + '%)</div>' +
+    '<p class="sent">الوقت: ' + minutes + ' دقيقة · كود المحاولة ' + code + '</p>' +
+    '<a href="https://wa.me/201276485386?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener"><button class="wa">ابعت النتيجة للمستر محمد</button></a>' +
+    '<div class="row"><button class="ghost" id="copy">انسخ النتيجة</button></div>' +
+    '</div>';
+
+  if (wrong.length) {
+    html += '<h2>الأسئلة اللي محتاجة مراجعة (' + wrong.length + ')</h2>';
+    wrong.forEach(i => {
+      const q = QS[i], a = st.answers[i];
+      html += '<div class="wq"><p class="qq">' + (i + 1) + '. ' + esc(q.q) + '</p>' +
+        '<p class="ln">إجابتك: <span class="no">' + (a === null ? 'محدش اتجاوب (الوقت خلص)' : esc(q.o[a])) + '</span></p>' +
+        '<p class="ln">الصح: <span class="yes">' + esc(q.o[q.a]) + '</span></p></div>';
+    });
+  } else {
+    html += '<div class="card" style="text-align:center;margin-top:12px"><b>كل الإجابات صح. برافو!</b></div>';
+  }
+  doneEl.innerHTML = html;
+  show(doneEl);
+  clearSaved();
+  const cp = document.getElementById('copy');
+  if (cp) cp.onclick = () => {
+    navigator.clipboard && navigator.clipboard.writeText(msg);
+    cp.textContent = 'اتنسخت';
+  };
+}
+
+(function resume(){
+  const s = readSaved();
+  if (!s || s.done || !s.answers || s.i >= QS.length) return;
+  st = s;
+  if (s.deadline && s.deadline - Date.now() <= 0) { st.i++; if (st.i >= QS.length) { finish(); return; } }
+  show(examEl);
+  if (st.deadline - Date.now() > 500) {
+    render();
+    clearInterval(tick); tick = setInterval(tickFn, 100); tickFn();
+  } else {
+    startQ();
+  }
+})();
+</script>
+</body>
+</html>
